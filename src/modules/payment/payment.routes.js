@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('./payment.controller');
+const { verifyToken, verifyUser, verifyAdmin } = require('../../middleware/auth');
+router.get('/my', verifyToken, verifyUser, c.mine);
+router.get('/demo/:orderId', verifyToken, verifyUser, c.demoOrder);
+router.post('/demo/:orderId', verifyToken, verifyUser, c.demoResult);
+router.get('/admin', verifyToken, verifyAdmin, c.all);
+router.post('/success', c.success);
+router.post('/fail', c.fail);
+router.post('/cancel', c.cancel);
+module.exports = router;

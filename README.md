@@ -1,66 +1,136 @@
-# KrishiHaat — Farm-to-Home Harvest Pre-Order Platform
+# 🌾 KrishiHaat — Client
 
-A full-stack platform for pre-ordering upcoming harvest batches directly from farmer groups.
+### Smart Agricultural Marketplace
 
-## Project structure
-- `client/` — Next.js App Router frontend
-- `server/` — Express API, feature-based modules and Mongoose models
+**KrishiHaat** is a modern digital agricultural marketplace designed to connect farmers, agricultural operators, and buyers through a unified online platform.
 
-## Requirements
-- Node.js 20+
-- MongoDB (local or Atlas)
+The platform makes agricultural product discovery, crop management, and purchasing easier through a user-friendly interface and smart digital features.
 
-## Environment setup
-The `server/.env` and `client/.env.local` files are included as safe templates. Before running the backend, set your own MongoDB connection string in `server/.env` and replace `JWT_SECRET` with a long random value. Never upload real `.env` credentials to GitHub or share them in public ZIP files.
+[![Live Website](https://img.shields.io/badge/Live-Website-16A34A?style=for-the-badge)](https://krishihaat-nine.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38BDF8?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 
-The default `PAYMENT_MODE=demo` matches the simulated checkout shown in the project demo. It supports bKash, Nagad, Rocket, Visa and Mastercard selections, plus Success, Failure and Cancel test outcomes. Demo payments do not charge real money and do not ask for OTP. A successful demo payment creates a unique transaction record, marks the order paid/confirmed and decrements batch stock once. Failed/cancelled attempts do not mark the order paid or decrement stock.
+---
 
-To use real SSLCommerz sandbox instead, explicitly set `PAYMENT_MODE=sslcommerz`, configure `SSLCOMMERZ_STORE_ID` and `SSLCOMMERZ_STORE_PASSWORD`, and set `SERVER_URL` to a publicly reachable HTTPS backend URL so SSLCommerz can call the success/fail/cancel endpoints. A localhost URL cannot receive external gateway callbacks. Do not enable live mode until sandbox callbacks and reconciliation have been tested.
+## ✨ Key Features
 
-Google sign-in and Gemini assistant require their own credentials; these are optional for the core email/password, batch and demo-payment flow.
+- **User Authentication:** Secure registration and login system.
+- **Role-Based Dashboards:** Separate experiences for Admin, Operator, and User.
+- **Crop Marketplace:** Browse and explore available agricultural products.
+- **Batch Management:** View and manage agricultural product batches.
+- **Order Management:** Place orders and track purchasing activities.
+- **Google Authentication:** Google sign-in integration.
+- **AI Integration:** Smart agricultural assistance.
+- **Responsive Interface:** Designed for desktop, tablet, and mobile devices.
+- **Payment Integration:** Supports the configured payment workflow.
 
-## Run locally
-### 1. Backend
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend framework |
+| React | UI development |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| JavaScript | Application logic |
+| Fetch API | Backend communication |
+| Google OAuth | Authentication |
+| Vercel | Deployment |
+
+## 📁 Project Structure
+
+```text
+client/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   ├── login/
+│   │   ├── register/
+│   │   └── dashboard/
+│   ├── lib/
+│   └── ...
+├── .env.example
+├── .gitignore
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
 ```bash
-cd server
+git clone https://github.com/nawrin30/KrishiHaat-client.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd KrishiHaat-client
+```
+
+### 3. Install dependencies
+
+```bash
 npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the client root directory.
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id
+```
+
+Replace the placeholder with your actual Google Client ID.
+
+### 5. Start the development server
+
+```bash
 npm run dev
 ```
-Expected startup messages:
+
+Open:
+
 ```text
-MongoDB connected
-KrishiHaat API running on 5000
+http://localhost:3000
 ```
-Health check: `http://localhost:5000/api/health`
 
-### 2. Frontend (new terminal)
-```bash
-cd client
-npm install
-npm run dev -- -p 3000
-```
-Open `http://localhost:3000`.
+## 🌐 Live Deployment
 
-## Demo accounts
-If the database has not been seeded yet, run `npm run seed` inside `server/` once. Do not re-seed an existing database unless you intend to reset demo data.
+**Frontend:** https://krishihaat-nine.vercel.app
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@krishihaat.demo | Admin@123 |
-| Verified Operator | operator1@krishihaat.demo | Operator@123 |
-| Buyer | buyer@krishihaat.demo | Buyer@123 |
+The frontend is deployed using Vercel.
 
-## Core flows
-- Public harvest listing, search/filter/sort and batch details
-- Registration/login with server-issued JWT and role-protected dashboards
-- Verified operators create and manage harvest batches
-- Buyers create pre-orders and complete the local simulated payment flow
-- Unique transaction reference, buyer payment history and admin transaction list
-- Conditional stock decrement after successful payment only
-- Admin user/operator verification, crop, batch and transaction management
-- Optional SSLCommerz sandbox integration when explicitly configured
+## 🔗 Backend Repository
 
-## Important notes
-- The included demo checkout is intentionally simulated. It is for demonstration/testing and does not represent a real payment or bank/mobile-wallet settlement.
-- The project uses its existing Express/JWT authentication implementation; it is not BetterAuth.
-- External integrations (Google OAuth, Gemini and SSLCommerz) require valid credentials and environment-specific testing.
+The frontend communicates with the KrishiHaat backend API.
+
+**Backend GitHub:**  
+https://github.com/nawrin30/KrishiHaat-server
+
+## 🔐 Environment Variables
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend API base URL |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth Client ID |
+
+Never commit private credentials or sensitive environment variables.
+
+## 👩‍💻 Developer
+
+**Nawrin Tarannum**
+
+- GitHub: [@nawrin30](https://github.com/nawrin30)
+
+---
+
+<p align="center">
+  Made with ❤️ for smarter agriculture.
+</p>

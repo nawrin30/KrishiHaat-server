@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const c = require('./batch.controller');
+const { verifyToken, verifyOperator } = require('../../middleware/auth');
+router.get('/', c.list);
+router.get('/mine/operator', require('../../middleware/auth').verifyToken, require('../../middleware/auth').verifyOperatorRole, c.mine);
+router.get('/:id', c.getOne);
+router.post('/', verifyToken, verifyOperator, c.create);
+router.patch('/:id', verifyToken, verifyOperator, c.update);
+router.delete('/:id', verifyToken, verifyOperator, c.remove);
+router.patch('/:id/status', verifyToken, verifyOperator, c.changeStatus);
+router.get('/:id/orders', verifyToken, verifyOperator, c.orders);
+module.exports = router;
